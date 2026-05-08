@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Valley School - Quality Education for All</title>
+    
+    <!-- Internal CSS Styling -->
+    <style>
+        /* ===========================
+           RESET AND BASE STYLES
+           =========================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* ===========================
+           HEADER AND NAVIGATION
+           =========================== */
+        
+        header {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        .school-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .school-tagline {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation Menu */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        /* Hover effect on navigation links */
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ===========================
+           MAIN CONTENT AREA
+           =========================== */
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #0066cc;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 0.5rem;
+        }
+
+        /* ===========================
+           HOME SECTION
+           =========================== */
+        
+        .home-section {
+            text-align: center;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: none;
+        }
+
+        .welcome-message {
+            font-size: 2.2rem;
+            color: #004499;
+            margin: 2rem 0;
+            font-weight: bold;
+        }
+
+        .banner-image {
+            max-width: 100%;
+            height: auto;
+            max-height: 300px;
+            margin: 1rem 0;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #0066cc, #00ccff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .banner-image p {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Welcome Button */
+        .welcome-btn {
+            background-color: #0066cc;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 102, 204, 0.3);
+        }
+
+        /* Hover effect on buttons */
+        .welcome-btn:hover {
+            background-color: #004499;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 102, 204, 0.4);
+        }
+
+        .welcome-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===========================
+           ABOUT SECTION
+           =========================== */
+        
+        .about-section p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* ===========================
+           COURSES SECTION
+           =========================== */
+        
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #0066cc;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effect on course cards */
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 102, 204, 0.2);
+        }
+
+        .course-card h3 {
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .course-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ===========================
+           CONTACT SECTION
+           =========================== */
+        
+        .contact-section {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #0066cc;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        /* Focus effect on form inputs */
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 5px rgba(0, 102, 204, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: #0066cc;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 102, 204, 0.3);
+        }
+
+        /* Hover effect on submit button */
+        .submit-btn:hover {
+            background-color: #004499;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 102, 204, 0.4);
+        }
+
+        /* Error message styling */
+        .error-message {
+            color: #d32f2f;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: #d32f2f;
+        }
+
+        /* ===========================
+           FOOTER
+           =========================== */
+        
+        footer {
+            background-color: #004499;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* ===========================
+           RESPONSIVE DESIGN
+           =========================== */
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .school-name {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            nav a {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .welcome-message {
+                font-size: 1.5rem;
+            }
+
+            main {
+                padding: 0 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+                margin: 2rem 0;
+            }
+
+            .courses-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            nav a {
+                display: block;
+                text-align: center;
+                padding: 0.8rem 0.5rem;
+            }
+
+            .welcome-message {
+                font-size: 1.3rem;
+            }
+
+            .banner-image {
+                max-height: 200px;
+            }
+
+            .banner-image p {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===========================
+         HEADER WITH NAVIGATION
+         =========================== -->
+    
+    <header>
+        <div class="header-container">
+            <div>
+                <div class="school-name">🎓 Green Valley School</div>
+                <div class="school-tagline">Quality Education for All</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" onclick="scrollToSection('home')">Home</a></li>
+                    <li><a href="#about" onclick="scrollToSection('about')">About</a></li>
+                    <li><a href="#courses" onclick="scrollToSection('courses')">Courses</a></li>
+                    <li><a href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===========================
+             HOME SECTION
+             =========================== -->
+        
+        <section id="home" class="home-section">
+            <h2>Welcome to Green Valley School</h2>
+            <p class="welcome-message">Your Path to Success Starts Here! 🌟</p>
+            
+            <!-- Banner Image Placeholder -->
+            <div class="banner-image">
+                <p>📚 School Banner</p>
+            </div>
+            
+            <p>We are committed to providing excellent education and nurturing young minds to become responsible and innovative leaders of tomorrow.</p>
+            
+            <!-- Interactive Welcome Button -->
+            <button class="welcome-btn" onclick="showWelcomeMessage()">
+                Welcome to Our School
+            </button>
+        </section>
+
+        <!-- ===========================
+             ABOUT SECTION
+             =========================== -->
+        
+        <section id="about" class="about-section">
+            <h2>About Our School</h2>
+            <p>
+                <strong>Green Valley School</strong> was established in 1995 with a vision to provide quality education that empowers students to achieve their dreams and contribute to society.
+            </p>
+            <p>
+                Our dedicated team of experienced educators believes in a student-centered approach to learning. We focus on developing critical thinking skills, fostering creativity, and promoting holistic development of every student.
+            </p>
+            <p>
+                <strong>Our Mission:</strong> To inspire, educate, and empower young learners to become confident, compassionate, and capable individuals who can make a positive impact in the world.
+            </p>
+            <p>
+                <strong>Our Vision:</strong> To be a leading educational institution that nurtures excellence, innovation, and character development in a supportive and inclusive environment.
+            </p>
+        </section>
+
+        <!-- ===========================
+             COURSES SECTION
+             =========================== -->
+        
+        <section id="courses" class="courses-section">
+            <h2>Our Courses</h2>
+            <div class="courses-container">
+                
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <h3>📖 English Literature</h3>
+                    <p>
+                        Develop strong communication and writing skills through the study of classic and contemporary literature. Learn to analyze texts, express ideas clearly, and appreciate the power of words.
+                    </p>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <h3>🔬 Science & Technology</h3>
+                    <p>
+                        Explore the fascinating world of physics, chemistry, and biology. Engage in hands-on experiments and discover how science shapes our world. Perfect for future scientists and engineers!
+                    </p>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <h3>🧮 Mathematics</h3>
+                    <p>
+                        Master essential mathematical concepts and problem-solving skills. From algebra to calculus, we help you understand the logic and beauty of numbers and their real-world applications.
+                    </p>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="course-card">
+                    <h3>🎨 Arts & Creativity</h3>
+                    <p>
+                        Express yourself through painting, drawing, and other creative mediums. Develop artistic skills while exploring different art forms and cultures from around the world.
+                    </p>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="course-card">
+                    <h3>⚽ Physical Education</h3>
+                    <p>
+                        Stay active and healthy while learning teamwork and leadership. Participate in various sports and fitness activities to build strength, endurance, and confidence.
+                    </p>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="course-card">
+                    <h3>🌍 Social Studies</h3>
+                    <p>
+                        Understand history, geography, and cultures across the globe. Develop awareness of social issues and learn to think critically about the world around us.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===========================
+             CONTACT SECTION
+             =========================== -->
+        
+        <section id="contact" class="contact-section">
+            <h2>Get In Touch</h2>
+            <p>Have questions? We'd love to hear from you! Fill out the form below and we'll get back to you as soon as possible.</p>
+            
+            <!-- Contact Form -->
+            <form id="contactForm" onsubmit="validateAndSubmitForm(event)">
+                
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        placeholder="Enter your full name"
+                    >
+                    <div class="error-message" id="nameError">
+                        Please enter your name
+                    </div>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email address"
+                    >
+                    <div class="error-message" id="emailError">
+                        Please enter a valid email address
+                    </div>
+                </div>
+
+                <!-- Message Field -->
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea 
+                        id="message" 
+                        name="message" 
+                        placeholder="Write your message here..."
+                    ></textarea>
+                    <div class="error-message" id="messageError">
+                        Please enter your message
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">
+                    Send Message
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- ===========================
+         FOOTER
+         =========================== -->
+    
+    <footer>
+        <p>&copy; 2026 Green Valley School. All rights reserved.</p>
+        <p>📍 123 Education Lane, Learning City | 📞 (555) 123-4567 | 📧 info@greenvalleyschool.edu</p>
+    </footer>
+
+    <!-- ===========================
+         INTERNAL JAVASCRIPT
+         =========================== -->
+    
+    <script>
+        // ===========================
+        // FORM VALIDATION FUNCTION
+        // ===========================
+        
+        /**
+         * Validates the contact form and submits it
+         * Checks for:
+         * 1. Empty fields
+         * 2. Valid email format
+         * Displays error messages and shows success alert
+         */
+        function validateAndSubmitForm(event) {
+            // Prevent the form from actually submitting to a server
+            event.preventDefault();
+
+            // Get form field values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Reset all error messages and styling
+            clearAllErrors();
+
+            // Flag to track if form is valid
+            let isFormValid = true;
+
+            // ===== VALIDATION CHECKS =====
+
+            // Check if name is empty
+            if (name === '') {
+                showError('name', 'Please enter your name');
+                isFormValid = false;
+            }
+
+            // Check if email is empty
+            if (email === '') {
+                showError('email', 'Please enter your email address');
+                isFormValid = false;
+            } 
+            // Check if email format is valid using regex pattern
+            else if (!isValidEmail(email)) {
+                showError('email', 'Please enter a valid email address');
+                isFormValid = false;
+            }
+
+            // Check if message is empty
+            if (message === '') {
+                showError('message', 'Please enter your message');
+                isFormValid = false;
+            }
+
+            // ===== SUBMIT IF VALID =====
+            if (isFormValid) {
+                // Show success message
+                alert(
+                    `✅ Thank you, ${name}!\n\n` +
+                    `Your message has been sent successfully.\n` +
+                    `We will contact you at ${email} soon.\n\n` +
+                    `Thank you for choosing Green Valley School!`
+                );
+
+                // Clear the form fields
+                document.getElementById('contactForm').reset();
+            }
+        }
+
+        /**
+         * Validates email format using regular expression
+         * Checks for basic email pattern: something@something.something
+         */
+        function isValidEmail(email) {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(email);
+        }
+
+        /**
+         * Shows error message for a specific form field
+         * Adds visual styling to indicate an error
+         */
+        function showError(fieldId, errorMessage) {
+            // Get the form group (parent container)
+            const formGroup = document.getElementById(fieldId).parentElement;
+            
+            // Add error class for red styling
+            formGroup.classList.add('error');
+            
+            // Show error message
+            const errorElement = document.getElementById(fieldId + 'Error');
+            errorElement.textContent = errorMessage;
+            errorElement.classList.add('show');
+        }
+
+        /**
+         * Clears all error messages and styling from the form
+         */
+        function clearAllErrors() {
+            // Clear name error
+            document.getElementById('name').parentElement.classList.remove('error');
+            document.getElementById('nameError').classList.remove('show');
+
+            // Clear email error
+            document.getElementById('email').parentElement.classList.remove('error');
+            document.getElementById('emailError').classList.remove('show');
+
+            // Clear message error
+            document.getElementById('message').parentElement.classList.remove('error');
+            document.getElementById('messageError').classList.remove('show');
+        }
+
+        // ===========================
+        // WELCOME MESSAGE FUNCTION
+        // ===========================
+        
+        /**
+         * Shows an interactive welcome message
+         * This demonstrates a simple interactive feature
+         */
+        function showWelcomeMessage() {
+            alert(
+                '🎓 Welcome to Green Valley School! 🎓\n\n' +
+                'We are excited to have you here!\n\n' +
+                'Explore our courses, learn about our mission, and contact us with any questions.\n\n' +
+                'Together, we shape the future leaders! 🌟'
+            );
+        }
+
+        // ===========================
+        // SMOOTH SCROLL FUNCTION
+        // ===========================
+        
+        /**
+         * Smoothly scrolls to a specific section
+         * Adds a nice smooth animation when clicking navigation links
+         */
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // ===========================
+        // PAGE LOAD MESSAGE
+        // ===========================
+        
+        /**
+         * Shows a welcome message when the page loads
+         * Uncomment the line below if you want this to display
+         */
+        window.addEventListener('load', function() {
+            console.log('✅ Green Valley School Website Loaded Successfully!');
+        });
+
+    </script>
+
+</body>
+</html>
